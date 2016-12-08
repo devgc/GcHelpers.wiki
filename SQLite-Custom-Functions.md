@@ -22,3 +22,4 @@ or just the _ip_ attribute if no match was found in the GeoIP database.
 ## DateTime
 ## Formatting
 ### RemoveNewLines(_input_)
+Returns text with \n and \r removed.
