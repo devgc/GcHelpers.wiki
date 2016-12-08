@@ -1,0 +1,24 @@
+# SQLite Custom Functions
+
+## Regex
+### REGEXP(_pattern,input_)
+Returns true/false for pattern match of input
+### GetRegMatch(_input,group,pattern_)
+Returns first hit.
+### GetRegMatchArray(_input,group,pattern_)
+Returns JSON array of hits.
+## Ip
+### GetIpInfo(_ip_address_)
+Returns the following info for an IP as JSON: 
+```
+{
+    ip:TEXT
+    contienent:TEXT
+    country:TEXT
+    iso_code:TEXT
+}
+```
+or just the _ip_ attribute if no match was found in the GeoIP database.
+## DateTime
+## Formatting
+### RemoveNewLines(_input_)
