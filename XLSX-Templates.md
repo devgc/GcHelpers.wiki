@@ -1,0 +1,42 @@
+# XLSX Templates
+These templates are used to create customized reports based off of SQL queries.
+
+## Example
+```yaml
+### A Report Tempate ###
+#The XLSX report to use#
+workbook_name: 'ApplicationResourceUsage.xlsx'
+#The worksheet/tab to create the report in#
+worksheet_name: 'ApplicationResourceUsage'
+#If you want to freeze panes#
+freeze_panes:
+    row: 1
+    columns: 14
+#If you want to special format columns#
+xlsx_column_formats:
+    1: 
+        column_type: datetime
+        strptime: '%Y-%m-%d %H:%M:%S'
+        format: {'num_format': 'mm/dd/yyyy hh:mm:ss'}
+#The SQLite Query to run#
+sql_query: |
+    SELECT
+    SruDbIdMapTable.IdBlob AS ApplicationName,
+    ApplicationResourceUsageProvider.TimeStamp,
+    ApplicationResourceUsageProvider.UserId,
+    ApplicationResourceUsageProvider.ForegroundBytesRead,
+    ApplicationResourceUsageProvider.ForegroundBytesWritten,
+    ApplicationResourceUsageProvider.ForegroundNumReadOperations,
+    ApplicationResourceUsageProvider.ForegroundNumWriteOperations,
+    ApplicationResourceUsageProvider.ForegroundNumberOfFlushes,
+    ApplicationResourceUsageProvider.BackgroundBytesRead,
+    ApplicationResourceUsageProvider.BackgroundBytesWritten,
+    ApplicationResourceUsageProvider.BackgroundNumReadOperations,
+    ApplicationResourceUsageProvider.BackgroundNumWriteOperations,
+    ApplicationResourceUsageProvider.BackgroundNumberOfFlushes,
+    ApplicationResourceUsageProvider.AppId
+    FROM
+    ApplicationResourceUsageProvider
+    INNER JOIN SruDbIdMapTable ON ApplicationResourceUsageProvider.AppId = SruDbIdMapTable.IdIndex
+    ORDER BY ApplicationName
+```
