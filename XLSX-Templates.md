@@ -13,7 +13,6 @@ worksheet_name: 'ApplicationResourceUsage'
 #If you want to freeze panes#
 freeze_panes:
     row: 1
-    columns: 14
 #If you want to special format columns#
 xlsx_column_formats:
     1: 
