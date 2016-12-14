@@ -66,8 +66,6 @@ series:
     values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
 ```
 
-### Example
-
 ### Required Keys
 - chart - calls _add_chart()_ with this value
 - series - a list of series paramaters used with _add_series()_
@@ -84,6 +82,24 @@ series:
 
 ## Example
 ```yaml
+- worksheet_name: 'PivotTest'
+  worksheet_type: 'chart'
+  attributes:
+    insert_cell: 'A1'
+    chart:
+      type: 'column'
+      subtype: 'stacked'
+    legend:
+      position: 'right'
+    series:
+      - name: 'ForegroundAppUsage!$D$1'
+        categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+        values: '=(ForegroundAppUsage!$D$1:$D${ForegroundAppUsage[EndRow]})'
+      - name: 'ForegroundAppUsage!$E$1'
+        categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+        values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
+```
+
 ### A Report Tempate ###
 #The XLSX report to use#
 workbook_name: 'ForegroundAppUsage.xlsx'
