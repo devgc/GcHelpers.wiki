@@ -47,16 +47,16 @@ This section will require some understanding of the [xlsxwriter chart api](http:
 
 ## Attributes for series
 these attributes are key value pairs for supported options by the [add_series() method](http://xlsxwriter.readthedocs.io/chart.html#add_series). If the value is a string, it will be replaced with string = string.format(**WORKSHEET_BOUNDARIES) where WORKSHEET_BOUNDARIES is a dictionary containing the following dictionary struct with the key of the record sheets name.
-```
+```python
 {
-  StartRow: int,
-  EndRow: int,
-  StartColumn: int,
-  EndColumn: int
+  'StartRow': int,
+  'EndRow': int,
+  'StartColumn': int,
+  'EndColumn': int
 }
 ```
 This is available so that we can specify data ranges within _'values'_ or _'categories'_ of a series:
-```
+```yaml
 series:
   - name: 'ForegroundAppUsage!$D$1'
     categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
