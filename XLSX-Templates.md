@@ -26,6 +26,40 @@ Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'
 ```
 
 ## Attributes for records spreadsheet
+### Required Keys
+- sql_query - The SQLite query that populates the records.
+### Supported Keys
+- freeze_panes - used in freeze_panes()
+- xlsx_column_formats - custom column formats [TODO]
+
+## Full Records Worksheet Example
+```yaml
+- worksheet_name: 'ForegroundAppUsage'
+  worksheet_type: 'records'
+  attributes:
+    freeze_panes:
+        row: 1
+    xlsx_column_formats:
+        0:
+            column_type: datetime
+            strptime: '%Y-%m-%d %H:%M:%S'
+            format: {'num_format': 'mm/dd/yyyy hh:mm:ss'}
+    sql_query: |
+        SELECT
+        ApplicationResourceUsageProvider.TimeStamp,
+        ApplicationResourceUsageProvider.AppId,
+        sum(ApplicationResourceUsageProvider.ForegroundCycleTime) AS FgdCyclTime,
+        sum(ApplicationResourceUsageProvider.ForegroundBytesRead) AS FgdBytesRd,
+        sum(ApplicationResourceUsageProvider.ForegroundBytesWritten) AS FgdBytesWrit,
+        sum(ApplicationResourceUsageProvider.ForegroundNumReadOperations) AS FgdNumRdOper,
+        sum(ApplicationResourceUsageProvider.ForegroundNumWriteOperations) AS FgdNumWritOper,
+        SruDbIdMapTable.IdBlob
+        FROM ApplicationResourceUsageProvider
+        LEFT JOIN SruDbIdMapTable ON
+        ApplicationResourceUsageProvider.AppId = SruDbIdMapTable.IdIndex
+        GROUP BY ApplicationResourceUsageProvider.AppId HAVING FgdCyclTime != 0
+        ORDER BY FgdCyclTime DESC;
+```
 
 ## Attributes for chart spreadsheet
 This section will require some understanding of the [xlsxwriter chart api](http://xlsxwriter.readthedocs.io/chart.html).
