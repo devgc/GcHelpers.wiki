@@ -14,27 +14,15 @@ worksheets: [ # List of worksheet structures
 ]
 ```
 ## Worksheet structure
-
+Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'_ sheet must always come before the pivot _chart_ using those records.
 ```yaml
-worksheet_name: 'Name of the Worksheet'
-freeze_panes:
-    row: 1 # The row you want to freeze
-xlsx_column_formats:
-    0: # The column you want to format
-        # These are custom types hard coded in to the XlsxHandler to know
-        # how to treat this formating. Currently datetime is the only column_type.
-        column_type: datetime
-        # the strptime is called to transform the string date into a datetime object,
-        # thus, the strptime string must match the formatting of the column in the database.
-        strptime: '%Y-%m-%d %H:%M:%S'
-        # See http://xlsxwriter.readthedocs.io/working_with_dates_and_time.html
-        format: {'num_format': 'mm/dd/yyyy hh:mm:ss'}
-        #The SQLite Query to run#
-        # '|' is YAML for a block of text
-        sql_query: | 
-            MULTI
-            LINE
-            SQLITE QUERY;
+- worksheet_name: 'Records'
+  worksheet_type: 'records'
+  attributes: ATTRIBUTE_STRUCT
+
+- worksheet_name: 'PivotTest'
+  worksheet_type: 'chart'
+  attributes: ATTRIBUTE_STRUCT
 ```
 
 ## Example
