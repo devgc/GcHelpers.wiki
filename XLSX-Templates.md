@@ -41,37 +41,66 @@ xlsx_column_formats:
 ```yaml
 ### A Report Tempate ###
 #The XLSX report to use#
-workbook_name: 'ApplicationResourceUsage.xlsx'
-#The worksheet/tab to create the report in#
-worksheet_name: 'ApplicationResourceUsage'
-#If you want to freeze panes#
-freeze_panes:
-    row: 1
-#If you want to special format columns#
-xlsx_column_formats:
-    1: 
-        column_type: datetime
-        strptime: '%Y-%m-%d %H:%M:%S'
-        format: {'num_format': 'mm/dd/yyyy hh:mm:ss'}
-#The SQLite Query to run#
-sql_query: |
-    SELECT
-    SruDbIdMapTable.IdBlob AS ApplicationName,
-    ApplicationResourceUsageProvider.TimeStamp,
-    ApplicationResourceUsageProvider.UserId,
-    ApplicationResourceUsageProvider.ForegroundBytesRead,
-    ApplicationResourceUsageProvider.ForegroundBytesWritten,
-    ApplicationResourceUsageProvider.ForegroundNumReadOperations,
-    ApplicationResourceUsageProvider.ForegroundNumWriteOperations,
-    ApplicationResourceUsageProvider.ForegroundNumberOfFlushes,
-    ApplicationResourceUsageProvider.BackgroundBytesRead,
-    ApplicationResourceUsageProvider.BackgroundBytesWritten,
-    ApplicationResourceUsageProvider.BackgroundNumReadOperations,
-    ApplicationResourceUsageProvider.BackgroundNumWriteOperations,
-    ApplicationResourceUsageProvider.BackgroundNumberOfFlushes,
-    ApplicationResourceUsageProvider.AppId
-    FROM
-    ApplicationResourceUsageProvider
-    INNER JOIN SruDbIdMapTable ON ApplicationResourceUsageProvider.AppId = SruDbIdMapTable.IdIndex
-    ORDER BY ApplicationName
+workbook_name: 'ForegroundAppUsage.xlsx'
+worksheets:
+  #The worksheet/tab to create the report in#
+  - worksheet_name: 'ForegroundAppUsage'
+    worksheet_type: 'records'
+    attributes:
+      #If you want to freeze panes#
+      freeze_panes:
+          row: 1
+      #If you want to special format columns#
+      xlsx_column_formats:
+          0:
+              column_type: datetime
+              strptime: '%Y-%m-%d %H:%M:%S'
+              format: {'num_format': 'mm/dd/yyyy hh:mm:ss'}
+      #The SQLite Query to run#
+      sql_query: |
+          SELECT
+          /* ForegroundAppUsage */
+          ApplicationResourceUsageProvider.TimeStamp,
+          ApplicationResourceUsageProvider.AppId,
+          sum(ApplicationResourceUsageProvider.ForegroundCycleTime) AS FgdCyclTime,
+          sum(ApplicationResourceUsageProvider.ForegroundBytesRead) AS FgdBytesRd,
+          sum(ApplicationResourceUsageProvider.ForegroundBytesWritten) AS FgdBytesWrit,
+          sum(ApplicationResourceUsageProvider.ForegroundNumReadOperations) AS FgdNumRdOper,
+          sum(ApplicationResourceUsageProvider.ForegroundNumWriteOperations) AS FgdNumWritOper,
+          SruDbIdMapTable.IdBlob
+          /* SruDbIdMapTable.IdIndex  */
+          FROM ApplicationResourceUsageProvider
+          LEFT JOIN SruDbIdMapTable ON
+          ApplicationResourceUsageProvider.AppId = SruDbIdMapTable.IdIndex
+          GROUP BY ApplicationResourceUsageProvider.AppId HAVING FgdCyclTime != 0
+          ORDER BY FgdCyclTime DESC;
+  - worksheet_name: 'PivotTest'
+    worksheet_type: 'chart'
+    attributes:
+      insert_cell: 'A1'
+      chart:
+        type: 'column'
+        subtype: 'stacked'
+      # See http://xlsxwriter.readthedocs.io/chart.html#add_series
+
+      # CHART LAYOUT FUNCTIONS #
+      # style: # style
+      # style: 12
+      # plotarea: # Plotarea
+      # title: # Title
+      # legend: # legend
+      legend:
+        position: 'right'
+      # x_axis: # x azis
+      # y_axis: # y axis
+      # y2_axis: # y2 axis
+
+      # Series Data #
+      series:
+        - name: 'ForegroundAppUsage!$D$1'
+          categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+          values: '=(ForegroundAppUsage!$D$1:$D${ForegroundAppUsage[EndRow]})'
+        - name: 'ForegroundAppUsage!$E$1'
+          categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+          values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
 ```
