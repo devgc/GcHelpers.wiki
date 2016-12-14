@@ -3,7 +3,7 @@
 
 These templates are used to create customized reports based off of SQL queries.
 
-See [SQLiteToXlsx.py](https://github.com/devgc/GcHelpers/blob/master/scripts/SQLiteToXlsx.py) for example on how to use XlsxHandler
+See [SQLiteToXlsx.py](https://github.com/devgc/GcHelpers/blob/master/scripts/SQLiteToXlsx.py) for example on how to use XlsxHandler.
 
 ## Workbook structure
 ```yaml
