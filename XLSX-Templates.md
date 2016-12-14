@@ -18,11 +18,11 @@ Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'
 ```yaml
 - worksheet_name: 'Records'
   worksheet_type: 'records'
-  attributes: ATTRIBUTE_STRUCT
+  attributes: ATTRIBUTES_RECORDS
 
 - worksheet_name: 'PivotTest'
   worksheet_type: 'chart'
-  attributes: ATTRIBUTE_STRUCT
+  attributes: ATTRIBUTES_CHART
 ```
 
 ## Example
