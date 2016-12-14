@@ -25,6 +25,21 @@ Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'
   attributes: ATTRIBUTES_CHART
 ```
 
+## Attributes for records spreadsheet
+
+## Attributes for chart spreadsheet
+This section will require some understanding of the [xlsxwriter chart api](http://xlsxwriter.readthedocs.io/chart.html).
+### Required Keys
+
+### Supported Keys
+- style - calls set_style on this value.
+- plotarea - calls set_plotarea on this value.
+- title - calls set_title on this value.
+- legend - calls set_legend on this value.
+- x_axis - calls set_x_axis on this value.
+- y_axis - calls set_y_axis on this value.
+- y2_axis - calls set_y2_axis on this value.
+
 ## Example
 ```yaml
 ### A Report Tempate ###
