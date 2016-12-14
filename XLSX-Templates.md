@@ -29,16 +29,40 @@ Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'
 
 ## Attributes for chart spreadsheet
 This section will require some understanding of the [xlsxwriter chart api](http://xlsxwriter.readthedocs.io/chart.html).
+
+### Example
+```yaml
+- worksheet_name: 'PivotTest'
+  worksheet_type: 'chart'
+  attributes:
+    insert_cell: 'A1'
+    chart:
+      type: 'column'
+      subtype: 'stacked'
+    legend:
+      position: 'right'
+    series:
+      - name: 'ForegroundAppUsage!$D$1'
+        categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+        values: '=(ForegroundAppUsage!$D$1:$D${ForegroundAppUsage[EndRow]})'
+      - name: 'ForegroundAppUsage!$E$1'
+        categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+        values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
+```
+
 ### Required Keys
+- chart - calls _add_chart()_ with this value
+- series - a list of series paramaters used with _add_series()_
+- insert_cell - The location where to insert the chart
 
 ### Supported Keys
-- style - calls set_style on this value.
-- plotarea - calls set_plotarea on this value.
-- title - calls set_title on this value.
-- legend - calls set_legend on this value.
-- x_axis - calls set_x_axis on this value.
-- y_axis - calls set_y_axis on this value.
-- y2_axis - calls set_y2_axis on this value.
+- style - calls _set_style()_ with this value.
+- plotarea - calls _set_plotarea()_ with this value.
+- title - calls _set_title()_ with this value.
+- legend - calls _set_legend()_ with this value.
+- x_axis - calls _set_x_axis()_ with this value.
+- y_axis - calls _set_y_axis()_ with this value.
+- y2_axis - calls _set_y2_axis()_ with this value.
 
 ## Example
 ```yaml
