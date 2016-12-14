@@ -80,7 +80,7 @@ series:
 - y_axis - calls _set_y_axis()_ with this value.
 - y2_axis - calls _set_y2_axis()_ with this value.
 
-## Example
+## Full Chart Worksheet Example
 ```yaml
 - worksheet_name: 'PivotTest'
   worksheet_type: 'chart'
