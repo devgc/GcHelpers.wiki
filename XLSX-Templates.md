@@ -30,7 +30,6 @@ Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'
 ## Attributes for chart spreadsheet
 This section will require some understanding of the [xlsxwriter chart api](http://xlsxwriter.readthedocs.io/chart.html).
 
-### Example
 ```yaml
 - worksheet_name: 'PivotTest'
   worksheet_type: 'chart'
@@ -42,13 +41,32 @@ This section will require some understanding of the [xlsxwriter chart api](http:
     legend:
       position: 'right'
     series:
-      - name: 'ForegroundAppUsage!$D$1'
-        categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
-        values: '=(ForegroundAppUsage!$D$1:$D${ForegroundAppUsage[EndRow]})'
-      - name: 'ForegroundAppUsage!$E$1'
-        categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
-        values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
+      - ATTRIBUTES_SERIES
+      - ATTRIBUTES_SERIES
 ```
+
+## Attributes for series
+these attributes are key value pairs for supported options by the [add_series() method](http://xlsxwriter.readthedocs.io/chart.html#add_series). If the value is a string, it will be replaced with string = string.format(**WORKSHEET_BOUNDARIES) where WORKSHEET_BOUNDARIES is a dictionary containing the following dictionary struct with the key of the record sheets name.
+```
+{
+  StartRow: int,
+  EndRow: int,
+  StartColumn: int,
+  EndColumn: int
+}
+```
+This is available so that we can specify data ranges within _'values'_ or _'categories'_ of a series:
+```
+series:
+  - name: 'ForegroundAppUsage!$D$1'
+    categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+    values: '=(ForegroundAppUsage!$D$1:$D${ForegroundAppUsage[EndRow]})'
+  - name: 'ForegroundAppUsage!$E$1'
+    categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+    values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
+```
+
+### Example
 
 ### Required Keys
 - chart - calls _add_chart()_ with this value
