@@ -141,19 +141,23 @@ series:
 # Full Example
 ```yaml
 ### A Report Tempate ###
+#The XLSX report to use#
 workbook_name: 'ForegroundAppUsage.xlsx'
 worksheets:
   #The worksheet/tab to create the report in#
   - worksheet_name: 'ForegroundAppUsage'
     worksheet_type: 'records'
     attributes:
+      #If you want to freeze panes#
       freeze_panes:
           row: 1
+      #If you want to special format columns#
       xlsx_column_formats:
           0:
               column_type: datetime
               strptime: '%Y-%m-%d %H:%M:%S'
               format: {'num_format': 'mm/dd/yyyy hh:mm:ss'}
+      #The SQLite Query to run#
       sql_query: |
           SELECT
           /* ForegroundAppUsage */
@@ -164,7 +168,8 @@ worksheets:
           sum(ApplicationResourceUsageProvider.ForegroundBytesWritten) AS FgdBytesWrit,
           sum(ApplicationResourceUsageProvider.ForegroundNumReadOperations) AS FgdNumRdOper,
           sum(ApplicationResourceUsageProvider.ForegroundNumWriteOperations) AS FgdNumWritOper,
-          SruDbIdMapTable.IdBlob
+          BasenameN(SruDbIdMapTable.IdBlob,2) AS Name,
+          SruDbIdMapTable.IdBlob AS Fullpath
           /* SruDbIdMapTable.IdIndex  */
           FROM ApplicationResourceUsageProvider
           LEFT JOIN SruDbIdMapTable ON
@@ -179,12 +184,15 @@ worksheets:
         type: 'column'
         subtype: 'stacked'
       legend:
-        position: 'right'
+        position: 'left'
+      size:
+        x_scale: 50
+        y_scale: 2
       series:
         - name: 'ForegroundAppUsage!$D$1'
-          categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+          categories: 'ForegroundAppUsage!$H$1:$H${ForegroundAppUsage[EndRow]}'
           values: '=(ForegroundAppUsage!$D$1:$D${ForegroundAppUsage[EndRow]})'
         - name: 'ForegroundAppUsage!$E$1'
-          categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
+          categories: 'ForegroundAppUsage!$H$1:$H${ForegroundAppUsage[EndRow]}'
           values: '=(ForegroundAppUsage!$E$1:$E${ForegroundAppUsage[EndRow]})'
 ```
