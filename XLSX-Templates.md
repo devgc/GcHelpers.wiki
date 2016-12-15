@@ -26,13 +26,15 @@ Currently there are two worksheet types. _'records'_ and _'chart'_. A _'records'
 ```
 
 ## Attributes for records spreadsheet
+
 ### Required Keys
 - sql_query - The SQLite query that populates the records.
+
 ### Supported Keys
 - freeze_panes - used in freeze_panes()
 - xlsx_column_formats - custom column formats [TODO]
 
-## Full Records Worksheet Example
+### Full Records Worksheet Example
 ```yaml
 - worksheet_name: 'ForegroundAppUsage'
   worksheet_type: 'records'
