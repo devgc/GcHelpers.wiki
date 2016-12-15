@@ -110,6 +110,7 @@ series:
 - plotarea - calls _set_plotarea()_ with this value.
 - title - calls _set_title()_ with this value.
 - legend - calls _set_legend()_ with this value.
+- size - callse _set_size()_ with this value.
 - x_axis - calls _set_x_axis()_ with this value.
 - y_axis - calls _set_y_axis()_ with this value.
 - y2_axis - calls _set_y2_axis()_ with this value.
@@ -125,6 +126,9 @@ series:
       subtype: 'stacked'
     legend:
       position: 'right'
+    size:
+      x_scale: 50
+      y_scale: 2
     series:
       - name: 'ForegroundAppUsage!$D$1'
         categories: 'ForegroundAppUsage!$B$1:$B${ForegroundAppUsage[EndRow]}'
