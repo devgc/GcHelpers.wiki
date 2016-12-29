@@ -28,6 +28,8 @@ or just the _ip_ attribute if no match was found in the GeoIP database.
 ## DateTime
 ### DtFormat(_dtstringin,newformat_)
 Takes a datetime string and the desired new format and outputs the reformated string.
+### DtFormatTz(dtstringin,newformat,current_tz_str,new_tz_str_)
+Takes a datetime string as current_tz_str and the desired new format and outputs the reformated string in the new_tz_str.
 ## Formatting
 ### RemoveNewLines(_input_)
 Returns text with \n and \r removed.
