@@ -26,6 +26,8 @@ Returns the following info for an IP as JSON:
 ```
 or just the _ip_ attribute if no match was found in the GeoIP database.
 ## DateTime
+### DtFormat(_dtstringin,newformat_)
+Takes a datetime string and the desired new format and outputs the reformated string.
 ## Formatting
 ### RemoveNewLines(_input_)
 Returns text with \n and \r removed.
