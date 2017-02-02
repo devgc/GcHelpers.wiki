@@ -6,6 +6,22 @@ Returns the basename of the fullname
 ### BasenameN(_fullname,n_)
 Returns the basename and parents back N groups
 BasenameN('c:\windows\system32\cmd.exe',1) -> 'system32\cmd.exe'
+### Filename Examples
+``` SQL
+SELECT
+'Partition 1\TEST_P1 [NTFS]\[root]\testfolder002\testfolder001\testfile088.png' AS "Filename 1",
+Basename(
+	'Partition 1\TEST_P1 [NTFS]\[root]\testfolder002\testfolder001\testfile088.png'
+) AS "Filename 2",
+BasenameN(
+	'Partition 1\TEST_P1 [NTFS]\[root]\testfolder002\testfolder001\testfile088.png',
+	1
+) AS "Filename 3"
+```
+Filename 1|Filename 2|Filename 3
+--- | --- | ---
+Partition 1\TEST_P1 [NTFS]\[root]\testfolder002\testfolder001\testfile088.png|testfile088.png|testfolder001\testfile088.png
+
 ## Regex
 ### REGEXP(_pattern,input_)
 Returns true/false for pattern match of input
